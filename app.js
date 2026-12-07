@@ -1,5 +1,6 @@
 /* ================================================================== *
- *  Nick, Run Coach · van 5 naar 30 minuten non-stop
+ *  Nick & Mirre, Run Coach · van 5 naar 30 minuten non-stop
+ *  Zelfde schema voor Nick en zijn vriendin Mirre; ieder kiest zijn naam en heeft eigen voortgang.
  *  12 weken vanaf ma 7 dec 2026 t/m zo 28 feb 2027. Beginner: joggen en wandelen.
  *  3 trainingen per week, de dagen kiest Nick zelf (ploegendienst). Sturing op tijd en gevoel.
  *  Gebouwd op de nieuwste Run Coach-app. Alles lokaal in de browser.
@@ -11,7 +12,7 @@ const CONFIG = {
   footEmoji:  "🏃‍♂️",
   mottos: [
     "Zet 'm op, topper!",
-    "Lekker begonnen, Nick!",
+    "Lekker begonnen, topper!",
     "Je zit er lekker in, topper.",
     "Halverwege, knap volgehouden! ⚡",
     "Bijna een half uur non-stop!",
@@ -32,7 +33,21 @@ const CONFIG = {
 const RUNNER = CONFIG.runner;
 const GOAL = CONFIG.goal;
 const START_DATE = CONFIG.startDate;
-const STORE_KEY = CONFIG.storeKey;
+/* ----- Nick of Mirre? ----------------------------------------------- *
+ *  Nick had de app eerst alleen; zijn voortgang blijft onder de oude sleutel.
+ *  Mirre krijgt haar eigen sleutel. Nog niemand gekozen = Nicks sleutel.
+ * --------------------------------------------------------------------- */
+const WIE_KEY = "nick-lopen.wie";
+const LOPERS = [["Nick", "🏃‍♂️"], ["Mirre", "🏃‍♀️"]];
+const NICK_KEY = CONFIG.storeKey;
+const MIRRE_KEY = "nick-lopen.log.mirre";
+function wieBenIk() {
+  try { return localStorage.getItem(WIE_KEY) || ""; } catch { return ""; }
+}
+const persoonsKey = () => (wieBenIk() === "Mirre" ? MIRRE_KEY : NICK_KEY);
+const mijnNaam = () => wieBenIk() || "Nick en Mirre";
+const GOAL_PERSOON = { Mirre: "30 minuten non-stop, lekker fit" };
+let STORE_KEY = persoonsKey();
 const TOTAL_WEEKS = 12;
 const UNIT = CONFIG.unit === "min" ? "min" : "km";
 const UNIT_LABEL = UNIT;
@@ -52,7 +67,7 @@ const COACH = {
     "Joggen mag bijna wandeltempo zijn. Echt waar.",
     "Wandelen hoort erbij, het is geen falen.",
     "Kun je praten tijdens het joggen? Dan zit je goed.",
-    "Rustig is het geheim, Nick. Zo houd je het vol.",
+    "Rustig is het geheim, topper. Zo houd je het vol.",
   ],
   duur: [
     "Rustig starten, de rest gaat vanzelf.",
@@ -67,7 +82,7 @@ const coachLine = (zone) => {
 };
 
 const DONE = [
-  "💪 Sterk gedaan, Nick!",
+  "💪 Sterk gedaan, topper!",
   "🔥 Weer eentje afgevinkt.",
   "⚡ Lekker bezig, topper.",
   "✅ Weer een stap fitter.",
@@ -161,7 +176,7 @@ const INFO = [
     "Kan een week niet? Schuif alles een week op met de knop bij het schema, of zet een vakantie in je planning.",
   ]},
   { icon: "🗓️", title: "Zo werkt je week", items: [
-    "Je loopt drie keer per week. Welke dagen kies je zelf, handig met je ploegendienst.",
+    "Je loopt drie keer per week. Welke dagen kies je zelf.",
     "Doe de trainingen op volgorde: eerst 1, dan 2, dan 3.",
     "Laat het liefst een dag zitten tussen twee trainingen. Lukt dat niet door je rooster? Twee dagen achter elkaar mag af en toe ook.",
     "Mis je er een? Niet inhalen, gewoon verder met de volgende.",
@@ -173,14 +188,14 @@ const INFO = [
     "Elke week komt er een klein stapje bij. Zo voelt geen enkele training als te veel.",
     "Was een week te zwaar? Doe hem gewoon nog een keer. Schuif je schema op met de knop bij je trainingen.",
   ]},
-  { icon: "⚖️", title: "Afvallen", items: [
+  { icon: "⚖️", title: "Afvallen", voor: ["Nick"], items: [
     "Eerlijk is eerlijk: afvallen gebeurt vooral in de keuken. Hardlopen helpt wel flink mee.",
     "Een half uur hardlopen kost zo'n 300 tot 400 kcal.",
     "Pas op voor 'ik heb gelopen, dus ik mag'. Dan eet je het zo weer terug.",
     "Eet genoeg eiwit, zoals kip, kwark, eieren of bonen. Zo houd je je spieren vast terwijl je afvalt.",
     "Weeg jezelf liever niet elke dag. Kijk naar de lijn over een paar weken.",
   ]},
-  { icon: "🏋️", title: "Fitness en hardlopen samen", items: [
+  { icon: "🏋️", title: "Fitness en hardlopen samen", voor: ["Nick"], items: [
     "Je fitness gaat gewoon door. Hardlopen erbij maakt je conditie een stuk beter.",
     "Zware beentraining? Plan die liever niet vlak voor een loop. Een dag ertussen is ideaal.",
     "Lopen na je fitness mag, als je benen nog fris zijn.",
@@ -205,7 +220,7 @@ const INFO = [
     "Muts en handschoenen maken een groot verschil.",
     "Glad? Loop rustig op een veilige route, of schuif je training een dag.",
   ]},
-  { icon: "😴", title: "Ploegendienst, slaap en herstel", items: [
+  { icon: "😴", title: "Ploegendienst, slaap en herstel", voor: ["Nick"], items: [
     "Na een nachtdienst eerst slapen, dan pas lopen. Op een slaaptekort voelt alles zwaarder.",
     "Lopen voor een late dienst werkt vaak het best: je bent uitgerust en hebt de rest van de dag.",
     "Je wordt sterker tussen je trainingen, niet tijdens.",
@@ -259,7 +274,7 @@ function loadLog() {
 function saveLog() {
   log.__saved = Date.now();
   try { localStorage.setItem(STORE_KEY, JSON.stringify(log)); } catch {}
-  idbZet(log);
+  idbZet(log, STORE_KEY);
   renderLaatstOpgeslagen();
 }
 
@@ -279,30 +294,32 @@ function idbOpen() {
     r.onerror = () => nee(r.error);
   });
 }
-async function idbZet(data) {
+async function idbZet(data, sleutel = STORE_KEY) {
   try {
     const db = await idbOpen();
     await new Promise((ok, nee) => {
       const t = db.transaction(IDB_STORE, "readwrite");
-      t.objectStore(IDB_STORE).put(JSON.parse(JSON.stringify(data)), STORE_KEY);
+      t.objectStore(IDB_STORE).put(JSON.parse(JSON.stringify(data)), sleutel);
       t.oncomplete = ok; t.onerror = () => nee(t.error);
     });
   } catch {}
 }
-async function idbHaal() {
+async function idbHaal(sleutel = STORE_KEY) {
   try {
     const db = await idbOpen();
     return await new Promise((ok, nee) => {
       const t = db.transaction(IDB_STORE, "readonly");
-      const q = t.objectStore(IDB_STORE).get(STORE_KEY);
+      const q = t.objectStore(IDB_STORE).get(sleutel);
       q.onsuccess = () => ok(q.result || null);
       q.onerror = () => nee(q.error);
     });
   } catch { return null; }
 }
 function herstelUitBackup() {
-  return idbHaal().then((kopie) => {
-    if (!kopie) { idbZet(log); return false; }
+  const sleutel = STORE_KEY;
+  return idbHaal(sleutel).then((kopie) => {
+    if (sleutel !== STORE_KEY) return false;
+    if (!kopie) { idbZet(log, sleutel); return false; }
     if (aantalSessies(kopie) > aantalSessies(log)) {
       log = samenvoegen(log, kopie);
       saveLog(); renderAll();
@@ -460,8 +477,8 @@ function animateCount(el, to, suffix = "") {
 }
 
 function renderHero(stats) {
-  $("runnerName").textContent = RUNNER;
-  $("goalText").textContent = GOAL;
+  $("runnerName").textContent = wieBenIk() || "Nick & Mirre";
+  $("goalText").textContent = GOAL_PERSOON[wieBenIk()] || GOAL;
   const pct = Math.round((stats.done / stats.total) * 100);
   $("ringPct").textContent = `${pct}%`;
   const r = 52, c = 2 * Math.PI * r;
@@ -568,7 +585,7 @@ function renderNextUp() {
     flatSessions.find((s) => !log[sid(s.week, s.day)]?.done);
   const box = $("nextUp");
   if (!next) {
-    box.innerHTML = `<div class="nextup-card done"><span class="nextup-eyebrow">🏅 Schema compleet</span><strong>Alles afgevinkt, chapeau, ${RUNNER}!</strong></div>`;
+    box.innerHTML = `<div class="nextup-card done"><span class="nextup-eyebrow">🏅 Schema compleet</span><strong>Alles afgevinkt, chapeau, ${mijnNaam()}!</strong></div>`;
     return;
   }
   const z = zoneByKey[next.zone];
@@ -752,7 +769,8 @@ function renderInfo() {
   /* Open kaarten blijven open als de lijst opnieuw wordt getekend. */
   const open = new Set([...document.querySelectorAll("#infoList details[open]")].map((d) => d.dataset.i));
   const eerste = !document.querySelector("#infoList details");
-  $("infoList").innerHTML = INFO.map((c, i) => `
+  const wie = wieBenIk();
+  $("infoList").innerHTML = INFO.map((c, i) => (wie && c.voor && !c.voor.includes(wie)) ? "" : `
     <details class="info-card" data-i="${i}" ${(eerste && i === 0) || open.has(String(i)) ? "open" : ""}>
       <summary><span class="info-icon">${c.icon}</span><span class="info-title">${c.title}</span></summary>
       <ul>${c.items.map((t) => `<li>${t}</li>`).join("")}</ul>
@@ -821,7 +839,7 @@ function renderGreeting() {
     el.className = "hero-greeting";
     copy.insertBefore(el, copy.firstChild);
   }
-  el.textContent = `${greetingWord()}, ${RUNNER.split(" ")[0]} 👋`;
+  el.textContent = `${greetingWord()}, ${mijnNaam()} 👋`;
 }
 function renderRecords(stats) {
   const anchor = document.querySelector(".weeks");
@@ -950,6 +968,7 @@ function renderShiftControl() {
 function renderAll() {
   const stats = computeStats();
   renderHero(stats);
+  renderDuo();
   renderNaarTrainingen();
   renderStats(stats);
   renderGreeting();
@@ -965,6 +984,45 @@ function renderAll() {
   renderRecords(stats);
   renderInfo();
   observeReveals();
+}
+
+/* ----- Nick of Mirre? ------------------------------------------------ */
+function renderDuo() {
+  const el = $("duoSwitch");
+  if (!el) return;
+  if (!el.dataset.klaar) {
+    el.dataset.klaar = "1";
+    el.innerHTML = `<span class="duo-label"></span>` + LOPERS.map(([naam, icoon]) =>
+      `<button type="button" class="duo-btn" data-wie="${naam}">${icoon} ${naam}</button>`).join("");
+    el.addEventListener("click", (e) => {
+      const knop = e.target.closest(".duo-btn");
+      if (!knop) return;
+      const naam = knop.dataset.wie;
+      /* Mirre kiest voor het eerst, maar er staan al vinkjes op deze telefoon? Vraag van wie ze zijn. */
+      if (!wieBenIk() && naam === "Mirre") {
+        const nick = leesSleutel(NICK_KEY), n = aantalSessies(nick);
+        if (n && !aantalSessies(leesSleutel(MIRRE_KEY)) &&
+            confirm(`Op deze telefoon staan al ${n} afgevinkte trainingen. Zijn die van jou, Mirre?`)) {
+          try { localStorage.setItem(MIRRE_KEY, JSON.stringify(nick)); localStorage.removeItem(NICK_KEY); } catch {}
+        }
+      }
+      try { localStorage.setItem(WIE_KEY, naam); } catch {}
+      const vorige = STORE_KEY;
+      STORE_KEY = persoonsKey();
+      if (STORE_KEY !== vorige) { log = loadLog(); renderAll(); renderLaatstOpgeslagen(); herstelUitBackup(); }
+      else renderAll();
+      toast(`Hoi ${naam}! Dit is jouw schema 💪`);
+    });
+  }
+  const wie = wieBenIk();
+  if (wie) document.body.dataset.wie = wie; else delete document.body.dataset.wie;
+  el.classList.toggle("is-kiezen", !wie);
+  el.querySelector(".duo-label").textContent = wie ? "Ik ben" : "Wie ben jij? Tik je naam aan";
+  el.querySelectorAll(".duo-btn").forEach((b) => {
+    const aan = b.dataset.wie === wie;
+    b.classList.toggle("is-on", aan);
+    b.setAttribute("aria-pressed", String(aan));
+  });
 }
 
 /* ----- Detailweergave ------------------------------------------------ */
@@ -1081,7 +1139,7 @@ function openDetail(week, day) {
         ? DONE[Math.floor(Math.random() * DONE.length)]
         : s.kind === "Testloop"
           ? "⏱️ Genoteerd! Coach Bart kijkt mee."
-          : "🎉 30 minuten non-stop! Wat een topper, Nick!");
+          : `🎉 30 minuten non-stop! Wat een topper, ${mijnNaam()}!`);
     }
     closeDetail();
   });
@@ -1215,7 +1273,7 @@ $("planningForm").addEventListener("submit", (event) => {
 
 $("backButton").addEventListener("click", closeDetail);
 $("resetButton").addEventListener("click", () => {
-  if (confirm("Alle ingevulde voortgang wissen?")) { log = {}; saveLog(); renderAll(); toast("Voortgang gewist"); }
+  if (confirm(`Alle ingevulde voortgang van ${mijnNaam()} wissen?`)) { log = {}; saveLog(); renderAll(); toast("Voortgang gewist"); }
 });
 
 /* ----- Back-up: exporteren / importeren ------------------------------- */

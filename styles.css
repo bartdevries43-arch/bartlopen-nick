@@ -881,3 +881,25 @@ body {
 .ct-h { background: linear-gradient(140deg, var(--pastel-pink), color-mix(in srgb, var(--pastel-pink) 70%, #fff)); }
 @media (min-width: 620px) { .ct-tips { grid-template-columns: 1fr 1fr; gap: 10px 16px; } }
 @media (max-width: 340px) { .ct-hero { grid-template-columns: 1fr; } }
+
+/* ===== Nick & Mirre: wie ben jij? ===== */
+body { --ik: #5f9bff; --ik-2: #5fe0e6; }
+body[data-wie="Nick"],  .duo-btn[data-wie="Nick"]  { --ik: #3f7bff; --ik-2: #5fe0e6; }
+body[data-wie="Mirre"], .duo-btn[data-wie="Mirre"] { --ik: #ff6f9f; --ik-2: #ffb36b; }
+.duo-switch { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.duo-label { grid-column: 1 / -1; margin: 0 0 -2px 2px; color: var(--muted); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.duo-btn {
+  min-width: 0; min-height: 46px; padding: 10px 8px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ik) 50%, transparent); background: rgba(255, 255, 255, 0.06);
+  color: var(--ink); font-size: 0.95rem; font-weight: 800; white-space: nowrap;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s var(--spring), box-shadow 0.2s;
+}
+.duo-btn:active { transform: scale(0.97); }
+.duo-btn.is-on { background: linear-gradient(120deg, var(--ik), var(--ik-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--ik) 42%, transparent); }
+.duo-switch.is-kiezen .duo-label { color: var(--pastel-blue); }
+.duo-switch.is-kiezen .duo-btn { animation: duoPuls 1.8s ease-in-out infinite; }
+.duo-switch.is-kiezen .duo-btn + .duo-btn { animation-delay: 0.9s; }
+@keyframes duoPuls { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ik) 28%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .duo-switch.is-kiezen .duo-btn { animation: none; } }
+.hero-glow { pointer-events: none; }
