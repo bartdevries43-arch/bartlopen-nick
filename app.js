@@ -1,7 +1,7 @@
 /* ================================================================== *
  *  Nick & Mirre, Run Coach · van 5 naar 30 minuten non-stop
  *  Zelfde schema voor Nick en zijn vriendin Mirre; ieder kiest zijn naam en heeft eigen voortgang.
- *  12 weken vanaf ma 7 dec 2026 t/m zo 28 feb 2027. Beginner: joggen en wandelen.
+ *  Nick: zachte herstart, 16 weken t/m zo 28 mrt 2027. Mirre: 12 weken t/m zo 28 feb 2027.
  *  3 trainingen per week, de dagen kiest Nick zelf (ploegendienst). Sturing op tijd en gevoel.
  *  Gebouwd op de nieuwste Run Coach-app. Alles lokaal in de browser.
  * ================================================================== */
@@ -48,7 +48,9 @@ const persoonsKey = () => (wieBenIk() === "Mirre" ? MIRRE_KEY : NICK_KEY);
 const mijnNaam = () => wieBenIk() || "Nick en Mirre";
 const GOAL_PERSOON = { Mirre: "30 minuten non-stop, lekker fit" };
 let STORE_KEY = persoonsKey();
-const TOTAL_WEEKS = 12;
+/* Nick en Mirre hebben elk een eigen schema. Wisselen herlaadt de app. */
+const IS_MIRRE = wieBenIk() === "Mirre";
+const TOTAL_WEEKS = IS_MIRRE ? 12 : 16;
 const UNIT = CONFIG.unit === "min" ? "min" : "km";
 const UNIT_LABEL = UNIT;
 const nlNum = (v) => String(v).replace(".", ",");
@@ -101,7 +103,8 @@ const d1 = (o) => ({ day: "d1", dayLabel: "Training 1", kind: KIND_BY_ZONE[o.zon
 const d2 = (o) => ({ day: "d2", dayLabel: "Training 2", kind: KIND_BY_ZONE[o.zone], ...o });
 const d3 = (o) => ({ day: "d3", dayLabel: "Training 3", kind: KIND_BY_ZONE[o.zone], ...o });
 
-const PLAN = [
+/* Mirre houdt het oorspronkelijke schema. */
+const PLAN_MIRRE = [
   /* ---------- Fase 1 · Rustig erin ---------- */
   { week: 1, dates: "7–13 dec", phase: "Fase 1 · Rustig erin", note: "Je eerste week! Joggen en wandelen om en om. Joggen mag echt heel langzaam, bijna wandeltempo. Dat is precies goed.", sessions: [
     d1({ zone: "opbouw", min: 30, title: "6× 2 min joggen", goal: "Je eerste training", why: "Rustig beginnen is het hele geheim. De vorige keren ging het waarschijnlijk te snel. Nu bouwen we het stap voor stap op, zodat je na elke training denkt: dat ging best goed.", blocks: ["5 min stevig wandelen om op te warmen", "6× 2 min rustig joggen, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
@@ -169,7 +172,102 @@ const PLAN = [
   ]},
 ];
 
+/* Nicks zachte herstart (11 dec 2026): het eerste schema ging te snel omhoog.
+ * Nu stukjes van 1 minuut, langzamer opbouwen, 16 weken t/m zo 28 mrt 2027. */
+const PLAN_NICK = [
+  { week: 1, dates: "7–13 dec", phase: "Fase 1 · Zachte herstart", note: "Herstart! Ik heb je schema een stuk zachter gemaakt. Korte stukjes joggen, rustig wandelen ertussen. Joggen mag echt slakkentempo zijn: als je nog kunt praten, zit je goed.", sessions: [
+    d1({ zone: "opbouw", min: 32, title: "8× 1 min joggen", goal: "Een fijne herstart", blocks: ["5 min stevig wandelen om op te warmen", "8× 1 min joggen in slakkentempo, met 2 min wandelen ertussen", "5 min uitwandelen"], why: "Vorige week ging het te snel, dat ligt aan het schema en niet aan jou. Nu beginnen we met stukjes van 1 minuut. Na elke training moet je denken: dat ging best goed. Dan pas gaan we verder." }),
+    d2({ zone: "opbouw", min: 31, title: "9× 1 min joggen", goal: "Rustig in het ritme", blocks: ["5 min stevig wandelen om op te warmen", "9× 1 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "opbouw", min: 32, title: "7× 1,5 min joggen", goal: "Anderhalve minuut", blocks: ["5 min stevig wandelen om op te warmen", "7× 1,5 min joggen in slakkentempo, met 2 min wandelen ertussen", "5 min uitwandelen"] }),
+  ]},
+  { week: 2, dates: "14–20 dec", phase: "Fase 1 · Zachte herstart", note: "Een heel klein stapje erbij. Voelde vorige week nog zwaar? Doe die week gewoon nog een keer, tik dan bij je trainingen op 'Schuif 1 week op'.", sessions: [
+    d1({ zone: "opbouw", min: 32, title: "8× 1,5 min joggen", goal: "Lekker in het ritme", blocks: ["5 min stevig wandelen om op te warmen", "8× 1,5 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 32, title: "6× 2 min joggen", goal: "2 minuten achter elkaar", blocks: ["5 min stevig wandelen om op te warmen", "6× 2 min joggen in slakkentempo, met 2 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "opbouw", min: 33, title: "7× 2 min joggen", goal: "Zeven keer 2 minuten", blocks: ["5 min stevig wandelen om op te warmen", "7× 2 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+  ]},
+  { week: 3, dates: "21–27 dec", phase: "Fase 1 · Zachte herstart", note: "Kerstweek. Drie keer lopen is mooi, twee keer is ook goed. Geniet van de feestdagen.", sessions: [
+    d1({ zone: "opbouw", min: 32, title: "6× 2,5 min joggen", goal: "Ontspannen de kerst in", blocks: ["5 min stevig wandelen om op te warmen", "6× 2,5 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 33, title: "5× 3 min joggen", goal: "3 minuten achter elkaar", blocks: ["5 min stevig wandelen om op te warmen", "5× 3 min joggen in slakkentempo, met 2 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "opbouw", min: 36, title: "6× 3 min joggen", goal: "Zes keer 3 minuten", blocks: ["5 min stevig wandelen om op te warmen", "6× 3 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+  ]},
+  { week: 4, dates: "28 dec–3 jan", phase: "Fase 1 · Zachte herstart", recovery: true, note: "Rustweek rond oud en nieuw. Iets minder, zodat je lijf kan bijkomen. Daar word je sterker van.", sessions: [
+    d1({ zone: "opbouw", min: 30, title: "6× 2 min joggen", goal: "Rustweek", blocks: ["5 min stevig wandelen om op te warmen", "6× 2 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 28, title: "5× 2,5 min joggen", goal: "Lekker het jaar in", blocks: ["5 min stevig wandelen om op te warmen", "5× 2,5 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "opbouw", min: 31, title: "5× 3 min joggen", goal: "Fris de volgende fase in", blocks: ["5 min stevig wandelen om op te warmen", "5× 3 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+  ]},
+  { week: 5, dates: "4–10 jan", phase: "Fase 2 · Langer volhouden", note: "Nieuw jaar, iets langere stukjes. Deze week tik je je oude grens van 5 minuten aan, en nu voelt het rustig.", sessions: [
+    d1({ zone: "opbouw", min: 36, title: "5× 4 min joggen", goal: "4 minuten achter elkaar", blocks: ["5 min stevig wandelen om op te warmen", "5× 4 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 34, title: "🎯 4× 5 min joggen", goal: "Je oude grens, maar dan ontspannen", blocks: ["5 min stevig wandelen om op te warmen", "4× 5 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"], why: "In december was 5 minuten je grens, en toen voelde dat als afzien. Nu loop je vier keer 5 minuten in slakkentempo. Merk je het verschil?" }),
+    d3({ zone: "opbouw", min: 32, title: "3× 6 min joggen", goal: "Voorbij je oude grens", blocks: ["5 min stevig wandelen om op te warmen", "3× 6 min joggen in slakkentempo, met 2 min wandelen ertussen", "5 min uitwandelen"] }),
+  ]},
+  { week: 6, dates: "11–17 jan", phase: "Fase 2 · Langer volhouden", note: "Deze week loop je voor het eerst 10 minuten achter elkaar. Rustig is het geheim.", sessions: [
+    d1({ zone: "opbouw", min: 35, title: "3× 7 min joggen", goal: "7 minuten achter elkaar", blocks: ["5 min stevig wandelen om op te warmen", "3× 7 min joggen in slakkentempo, met 2 min wandelen ertussen", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 37, title: "3× 8 min joggen", goal: "8 minuten, knap!", blocks: ["5 min stevig wandelen om op te warmen", "3× 8 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "opbouw", min: 32, title: "🎯 2× 10 min joggen", goal: "Je eerste 10 minuten aan één stuk", blocks: ["5 min stevig wandelen om op te warmen", "2× 10 min joggen in slakkentempo, met 2 min wandelen ertussen", "5 min uitwandelen"], mijlpaal: "tien" }),
+  ]},
+  { week: 7, dates: "18–24 jan", phase: "Fase 2 · Langer volhouden", note: "Steeds minder wandelen. Merk je dat het makkelijker gaat?", sessions: [
+    d1({ zone: "opbouw", min: 36, title: "3× 8 min joggen", goal: "Korter wandelen", blocks: ["5 min stevig wandelen om op te warmen", "3× 8 min joggen in slakkentempo, met 1 min wandelen ertussen", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 32, title: "12 min + 8 min joggen", goal: "12 minuten achter elkaar", blocks: ["5 min stevig wandelen om op te warmen", "12 min joggen in slakkentempo", "2 min wandelen", "8 min joggen in slakkentempo", "5 min uitwandelen"] }),
+    d3({ zone: "opbouw", min: 36, title: "2× 12 min joggen", goal: "Twee keer 12 minuten", blocks: ["5 min stevig wandelen om op te warmen", "2× 12 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+  ]},
+  { week: 8, dates: "25–31 jan", phase: "Fase 2 · Langer volhouden", recovery: true, note: "Rustweek. Iets korter, zodat je fris de volgende fase in gaat.", sessions: [
+    d1({ zone: "opbouw", min: 28, title: "2× 8 min joggen", goal: "Rustweek", blocks: ["5 min stevig wandelen om op te warmen", "2× 8 min joggen in slakkentempo, met 2 min wandelen ertussen", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 31, title: "3× 6 min joggen", goal: "Losjes blijven", blocks: ["5 min stevig wandelen om op te warmen", "3× 6 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "opbouw", min: 32, title: "2× 10 min joggen", goal: "Nog een keer 10", blocks: ["5 min stevig wandelen om op te warmen", "2× 10 min joggen in slakkentempo, met 1,5 min wandelen ertussen", "5 min uitwandelen"] }),
+  ]},
+  { week: 9, dates: "1–7 feb", phase: "Fase 3 · Aan één stuk", note: "Nu ga je aan één stuk lopen. Aan het eind van de week: een kwartier zonder te wandelen.", sessions: [
+    d1({ zone: "opbouw", min: 35, title: "15 min + 8 min joggen", goal: "Een kwartier achter elkaar", blocks: ["5 min stevig wandelen om op te warmen", "15 min joggen in slakkentempo", "2 min wandelen", "8 min joggen in slakkentempo", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 37, title: "2× 13 min joggen", goal: "Twee keer 13 minuten", blocks: ["5 min stevig wandelen om op te warmen", "2× 13 min joggen in slakkentempo, met 1 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "duur", min: 25, title: "🎯 15 min aan één stuk", goal: "Een kwartier zonder te wandelen", blocks: ["5 min stevig wandelen om op te warmen", "15 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+  ]},
+  { week: 10, dates: "8–14 feb", phase: "Fase 3 · Aan één stuk", note: "Je loopt nu een kwartier zonder erbij na te denken. Mooi om te zien!", sessions: [
+    d1({ zone: "opbouw", min: 35, title: "17 min + 6 min joggen", goal: "17 minuten achter elkaar", blocks: ["5 min stevig wandelen om op te warmen", "17 min joggen in slakkentempo", "2 min wandelen", "6 min joggen in slakkentempo", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 35, title: "2× 12 min joggen", goal: "Lekker losjes", blocks: ["5 min stevig wandelen om op te warmen", "2× 12 min joggen in slakkentempo, met 1 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "duur", min: 28, title: "18 min aan één stuk", goal: "18 minuten", blocks: ["5 min stevig wandelen om op te warmen", "18 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+  ]},
+  { week: 11, dates: "15–21 feb", phase: "Fase 3 · Aan één stuk", tuneup: true, tuneupTag: "Mijlpaal", raceLabel: "🎯 Mijlpaal", raceSub: "20 minuten aan één stuk", note: "Mijlpaalweek: aan het eind van de week loop je 20 minuten zonder te wandelen.", sessions: [
+    d1({ zone: "opbouw", min: 37, title: "2× 13 min joggen", goal: "Twee keer 13 minuten", blocks: ["5 min stevig wandelen om op te warmen", "2× 13 min joggen in slakkentempo, met 1 min wandelen ertussen", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 34, title: "18 min + 5 min joggen", goal: "18 minuten achter elkaar", blocks: ["5 min stevig wandelen om op te warmen", "18 min joggen in slakkentempo", "1,5 min wandelen", "5 min joggen in slakkentempo", "5 min uitwandelen"] }),
+    d3({ zone: "duur", min: 30, title: "🎯 20 minuten aan één stuk", goal: "20 minuten zonder te wandelen", blocks: ["5 min stevig wandelen om op te warmen", "20 min rustig joggen, aan één stuk", "5 min uitwandelen"], countdown: "20 minuten aan één stuk", mijlpaal: "twintig", why: "In december was 5 minuten je grens. Nu loop je 20 minuten zonder te wandelen. Rustig starten, het tempo maakt niet uit. Lukt het niet helemaal? Wandel even en ga weer door. Dan proberen we het volgende week gewoon opnieuw." }),
+  ]},
+  { week: 12, dates: "22–28 feb", phase: "Fase 3 · Aan één stuk", recovery: true, note: "Rustweek na je mijlpaal. Iets korter, zodat je fris de laatste fase in gaat.", sessions: [
+    d1({ zone: "duur", min: 25, title: "15 min aan één stuk", goal: "Lekker kort", blocks: ["5 min stevig wandelen om op te warmen", "15 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 33, title: "3× 7 min joggen", goal: "Losjes blijven", blocks: ["5 min stevig wandelen om op te warmen", "3× 7 min joggen in slakkentempo, met 1 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "duur", min: 30, title: "20 min aan één stuk", goal: "Nog een keer 20", blocks: ["5 min stevig wandelen om op te warmen", "20 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+  ]},
+  { week: 13, dates: "1–7 mrt", phase: "Fase 4 · Naar 30 minuten", note: "Op naar de 30. Elke week komen er een paar minuten bij.", sessions: [
+    d1({ zone: "duur", min: 32, title: "22 min aan één stuk", goal: "22 minuten", blocks: ["5 min stevig wandelen om op te warmen", "22 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 35, title: "2× 12 min joggen", goal: "Lekker losjes", blocks: ["5 min stevig wandelen om op te warmen", "2× 12 min joggen in slakkentempo, met 1 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "duur", min: 34, title: "24 min aan één stuk", goal: "24 minuten", blocks: ["5 min stevig wandelen om op te warmen", "24 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+  ]},
+  { week: 14, dates: "8–14 mrt", phase: "Fase 4 · Naar 30 minuten", note: "Je loopt nu langer dan 20 minuten aan één stuk. Weet je nog, 1 minuut in december?", sessions: [
+    d1({ zone: "duur", min: 35, title: "25 min aan één stuk", goal: "25 minuten", blocks: ["5 min stevig wandelen om op te warmen", "25 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+    d2({ zone: "duur", min: 34, title: "18 min + versnellingen", goal: "Je benen wakker maken", blocks: ["5 min stevig wandelen om op te warmen", "18 min rustig joggen, aan één stuk", "Daarna 4× 20 sec soepel versnellen, met 1 min wandelen ertussen", "Soepel betekent: sneller, maar ontspannen. Nooit sprinten", "5 min uitwandelen"] }),
+    d3({ zone: "duur", min: 37, title: "27 min aan één stuk", goal: "27 minuten", blocks: ["5 min stevig wandelen om op te warmen", "27 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+  ]},
+  { week: 15, dates: "15–21 mrt", phase: "Fase 4 · Naar 30 minuten", note: "Bijna daar. Dit is je laatste stevige week.", sessions: [
+    d1({ zone: "duur", min: 35, title: "25 min aan één stuk", goal: "25 minuten", blocks: ["5 min stevig wandelen om op te warmen", "25 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+    d2({ zone: "opbouw", min: 37, title: "2× 13 min joggen", goal: "Lekker losjes", blocks: ["5 min stevig wandelen om op te warmen", "2× 13 min joggen in slakkentempo, met 1 min wandelen ertussen", "5 min uitwandelen"] }),
+    d3({ zone: "duur", min: 38, title: "28 min aan één stuk", goal: "28 minuten, bijna!", blocks: ["5 min stevig wandelen om op te warmen", "28 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+  ]},
+  { week: 16, dates: "22–28 mrt", phase: "Fase 4 · Naar 30 minuten", finish: true, raceLabel: "🎉 Finale", raceSub: "30 minuten non-stop", note: "De laatste week. Eerst rustig, en aan het eind: 30 minuten non-stop.", sessions: [
+    d1({ zone: "duur", min: 30, title: "20 min aan één stuk", goal: "Fris blijven", blocks: ["5 min stevig wandelen om op te warmen", "20 min rustig joggen, aan één stuk", "5 min uitwandelen"] }),
+    d2({ zone: "duur", min: 31, title: "15 min + versnellingen", goal: "Kort en fris", blocks: ["5 min stevig wandelen om op te warmen", "15 min rustig joggen, aan één stuk", "Daarna 4× 20 sec soepel versnellen, met 1 min wandelen ertussen", "Soepel betekent: sneller, maar ontspannen. Nooit sprinten", "5 min uitwandelen"] }),
+    d3({ zone: "duur", min: 40, title: "🎉 30 minuten non-stop", goal: "Een half uur hardlopen", blocks: ["5 min stevig wandelen om op te warmen", "30 min rustig joggen, aan één stuk", "5 min uitwandelen"], countdown: "30 minuten non-stop", mijlpaal: "dertig", why: "Hier heb je naartoe gewerkt. Van stukjes van 1 minuut in december naar een half uur hardlopen aan één stuk. Rustig starten en genieten. Stuur me na afloop even een berichtje, dan kijken we samen naar je volgende stap." }),
+  ]},
+];
+
+const PLAN = IS_MIRRE ? PLAN_MIRRE : PLAN_NICK;
+
 const INFO = [
+  { icon: "🐌", title: "Je zachte herstart", voor: ["Nick"], items: [
+    "Je schema ging in het begin te snel omhoog. Dat ligt aan het schema, niet aan jou. Daarom begin je nu met stukjes van 1 minuut.",
+    "Slakkentempo: joggen mag zo langzaam dat een wandelaar je bijna inhaalt. Dat is precies goed.",
+    "De praattest: kun je tijdens het joggen nog een zin zeggen? Dan zit je goed. Hijg je? Ga nog langzamer.",
+    "Voelde een week te zwaar? Doe hem gewoon nog een keer met de knop 'Schuif 1 week op' bij je trainingen. Dat is slim trainen, geen falen.",
+    "Voor afvallen telt elke minuut bewegen mee, ook het wandelen. Volhouden is veel belangrijker dan hard gaan.",
+    "Liever niet lopen op de dag na een zware beentraining in de gym.",
+  ]},
   { icon: "📱", title: "Zo werkt je app", items: [
     "Tik op een training: je ziet precies wat je doet en waarom.",
     "Klaar? Vul je tijd en eventueel je afstand in en vink hem af. Zo zie je je voortgang groeien.",
@@ -180,7 +278,7 @@ const INFO = [
     "Doe de trainingen op volgorde: eerst 1, dan 2, dan 3.",
     "Laat het liefst een dag zitten tussen twee trainingen. Lukt dat niet door je rooster? Twee dagen achter elkaar mag af en toe ook.",
     "Mis je er een? Niet inhalen, gewoon verder met de volgende.",
-    "Week 4 en 8 zijn rustweken. Dan word je sterker.",
+    (IS_MIRRE ? "Week 4 en 8" : "Week 4, 8 en 12") + " zijn rustweken. Dan word je sterker.",
   ]},
   { icon: "🐢", title: "Waarom het deze keer wél lukt", items: [
     "Bijna iedereen die er niet in komt, gaat te snel. Joggen mag bijna wandeltempo zijn.",
@@ -212,7 +310,7 @@ const INFO = [
     "RPE zegt hoe zwaar iets mag voelen, op een schaal van 1 tot 10. 1 is op de bank zitten, 10 is alles geven.",
     "RPE 3-4, rustig joggen: je voelt dat je loopt, maar praten lukt nog.",
     "Wandelen: stevig doorstappen, dan blijf je warm.",
-    "Versnellingen (vanaf week 9): 20 seconden soepel sneller, RPE 6-7. Nooit sprinten.",
+    `Versnellingen (vanaf week ${IS_MIRRE ? 9 : 14}): 20 seconden soepel sneller, RPE 6-7. Nooit sprinten.`,
   ]},
   { icon: "🌙", title: "Lopen in de winter", items: [
     "Je schema loopt door de donkere maanden. Reflectie of een lampje is geen luxe.",
@@ -345,8 +443,8 @@ const flatSessions = PLAN.flatMap((w) => w.sessions.map((s) => ({ ...s, week: w.
 const totalSessions = flatSessions.length;
 const LAST_SESSION = flatSessions[flatSessions.length - 1];
 /* Vaste ankers, zodat behaalde badges niet verschuiven als er weken bijkomen. */
-const TIJDRIT_SESSION = { week: 7, day: "d3" };  /* mijlpaal: 20 minuten aan één stuk */
-const MARATHON_SESSION = { week: 12, day: "d3" }; /* de finale: 30 minuten non-stop */
+const TIJDRIT_SESSION = { week: IS_MIRRE ? 7 : 11, day: "d3" };  /* mijlpaal: 20 minuten aan één stuk */
+const MARATHON_SESSION = { week: IS_MIRRE ? 12 : 16, day: "d3" }; /* de finale: 30 minuten non-stop */
 /* Laatste dag waarop een training nog op tijd is: doordeweeks t/m vrijdag, weekend t/m zondag. */
 const DAY_OFFSET = { ma: 0, di: 1, wo: 2, do: 3, vr: 4, za: 5, zo: 6, d1: 1, d2: 3, d3: 5 };
 
@@ -1007,6 +1105,8 @@ function renderDuo() {
         }
       }
       try { localStorage.setItem(WIE_KEY, naam); } catch {}
+      /* Ander schema? Dan opnieuw laden, zodat alles het juiste schema gebruikt. */
+      if ((naam === "Mirre") !== IS_MIRRE) { window.location.reload(); return; }
       const vorige = STORE_KEY;
       STORE_KEY = persoonsKey();
       if (STORE_KEY !== vorige) { log = loadLog(); renderAll(); renderLaatstOpgeslagen(); herstelUitBackup(); }
