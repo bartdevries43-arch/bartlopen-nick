@@ -903,3 +903,34 @@ body[data-wie="Mirre"], .duo-btn[data-wie="Mirre"] { --ik: #ff6f9f; --ik-2: #ffb
 @keyframes duoPuls { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ik) 28%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .duo-switch.is-kiezen .duo-btn { animation: none; } }
 .hero-glow { pointer-events: none; }
+
+/* ---------- Verbrandingsteller (Nick) ---------- */
+.vb-kaart { margin-bottom: 18px; padding: 18px; border-radius: var(--radius-lg); border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 100% 0%, rgba(255, 140, 70, 0.22), transparent 60%), var(--card); }
+.vb-kop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.vb-kicker { white-space: nowrap; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #ffb27a; }
+.vb-kg { white-space: nowrap; font: inherit; font-size: 0.74rem; color: var(--muted); background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.vb-groot { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 10px; }
+.vb-groot strong { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(120deg, #ffd27a, #ff8a4c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vb-groot span { color: var(--muted); font-size: 0.9rem; }
+.vb-balk { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.vb-balk i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffc76b, #ff8a4c); transition: width 0.8s var(--spring, ease); }
+.vb-sub { margin: 8px 0 14px; font-size: 0.85rem; color: var(--muted); }
+.vb-sub b { color: var(--ink); }
+.vb-tegels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vb-tegels div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: var(--radius-md); background: var(--card-2); }
+.vb-tegels b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.vb-tegels span { font-size: 0.66rem; color: var(--muted); text-align: center; }
+.vb-kgform { display: none; gap: 8px; align-items: end; margin-top: 12px; }
+.vb-kaart.is-kg .vb-kgform { display: flex; }
+.vb-kgform label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); }
+.vb-kgform input { font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-1); color: var(--ink); }
+.vb-kgform button { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 12px; border: 0; background: linear-gradient(120deg, #ffc76b, #ff8a4c); color: #2a1406; cursor: pointer; }
+.vb-noot { margin: 10px 0 0; font-size: 0.72rem; color: var(--muted); opacity: 0.85; }
+.vb-chip { display: flex; gap: 12px; align-items: center; margin: 0 0 14px; padding: 14px 16px; border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 160, 90, 0.35); background: linear-gradient(120deg, rgba(255, 140, 70, 0.16), transparent 70%), var(--card); }
+.vb-chip > span:first-child { font-size: 1.5rem; }
+.vb-chip b { color: #ffc27a; }
+.vb-chip small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.74rem; }
+@media print { .vb-kaart, .vb-chip { display: none; } }

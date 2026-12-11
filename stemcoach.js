@@ -136,7 +136,9 @@
     items.forEach((it, i) => {
       if (it.losPauze) { const vorige = items.slice(0, i).reverse().find((x) => x.reeks); if (vorige && !vorige.pauze) vorige.pauze = it.losPauze; }
     });
-    if (!items.some((x) => x.reeks)) return null;
+    /* Zonder reeks alleen als er minstens twee getimede loopstukken zijn (piramide, 12 + 6 min). */
+    const losseLoop = items.filter((x) => x.enkel && x.enkel.soort !== "wandel" && x.enkel.sec).length;
+    if (!items.some((x) => x.reeks) && losseLoop < 2) return null;
     const stappen = [];
     items.forEach((it) => {
       if (it.enkel) stappen.push({ ...it.enkel });
