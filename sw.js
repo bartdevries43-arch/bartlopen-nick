@@ -1,5 +1,5 @@
 /* Eenvoudige offline-cache voor Run Coach. Verhoog CACHE bij elke update. */
-const CACHE = "runcoach-nick-v1-ct4-flex-r3-nm1-hs2-r11";
+const CACHE = "runcoach-nick-v1-ct4-flex-r3-nm1-hs2-r11-sp1";
 const ASSETS = [
   "./",
   "./index.html",

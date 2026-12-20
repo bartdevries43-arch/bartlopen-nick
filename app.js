@@ -209,7 +209,7 @@ const PLAN_NICK = [
   ]},
   { week: 7, dates: "18–24 jan", phase: "Fase 2 · Langer volhouden", note: "Aan het eind van deze week: een kwartier zonder te wandelen.", sessions: [
     d1({ zone: "opbouw", min: 36, title: "3× 8 min joggen", goal: "Drie keer 8", blocks: ["5 min stevig wandelen om op te warmen", "3× 8 min rustig joggen, met 1 min wandelen ertussen", "5 min uitwandelen"], jog: 24, wandel: 12, stuk: 8 }),
-    d2({ zone: "opbouw", min: 32, title: "🧭 2× 10 min joggen", goal: "Verder dan je huis", blocks: ["5 min stevig wandelen om op te warmen", "Ontdekkingsloop: kies een straat, park of bospad waar je nog nooit gelopen hebt", "2× 10 min rustig joggen, met 1,5 min wandelen ertussen", "5 min uitwandelen"], jog: 20, wandel: 11.5, stuk: 10, why: "Een nieuwe route maakt je hoofd nieuwsgierig in plaats van moe. Je kijkt om je heen en de minuten tikken vanzelf weg." }),
+    d2({ zone: "opbouw", min: 32, title: "🧭 2× 10 min joggen", goal: "Een stuk verder van huis", blocks: ["5 min stevig wandelen om op te warmen", "Ontdekkingsloop: kies een straat, park of bospad waar je nog nooit gelopen hebt", "2× 10 min rustig joggen, met 1,5 min wandelen ertussen", "5 min uitwandelen"], jog: 20, wandel: 11.5, stuk: 10, why: "Een nieuwe route maakt je hoofd nieuwsgierig in plaats van moe. Je kijkt om je heen en de minuten tikken vanzelf weg." }),
     d3({ zone: "duur", min: 25, title: "🎯 15 min aan één stuk", goal: "Een kwartier zonder te wandelen", blocks: ["5 min stevig wandelen om op te warmen", "15 min rustig joggen, aan één stuk", "5 min uitwandelen"], jog: 15, wandel: 10, stuk: 15 }),
   ]},
   { week: 8, dates: "25–31 jan", phase: "Fase 2 · Langer volhouden", recovery: true, note: "Rustweek. Iets korter, zodat je fris de volgende fase in gaat.", sessions: [
@@ -274,7 +274,7 @@ const INFO = [
     "Voelt het als een tientonner? Maak je pasjes kleiner en sneller. Je voet landt dan onder je lijf in plaats van ver ervoor.",
     "Luister naar je voeten: hoe stiller je landt, hoe minder je knieën hoeven op te vangen.",
     "Loop als het kan op gras, een bospad of gravel in plaats van stoeptegels.",
-    "Echte hardloopschoenen maken hier echt verschil. Kijk bij de kaart over schoenen.",
+    "Goede hardloopschoenen maken hier echt verschil. Kijk bij de kaart over schoenen.",
     "In de gym helpen squats, lunges, bruggetjes en kuitheffen je knieën. Niet op een loopdag.",
     "Zeuren je knieën de volgende dag nog, of wordt het erger? Laat het me weten, dan passen we het aan.",
   ]},
@@ -742,7 +742,7 @@ function renderVerbranding() {
       <div><b>${nlNum(langste)}</b><span>min langste stuk</span></div>
     </div>
     <form class="vb-kgform" onsubmit="return false"><label>Wat weeg je ongeveer?<input type="number" inputmode="decimal" min="40" max="200" placeholder="bv. 90" value="${kg || ""}"></label><button type="submit" data-vb="ok">Opslaan</button></form>
-    <p class="vb-noot">Een schatting. Afvallen doe je vooral in de keuken, dit helpt flink mee.</p>`;
+    <p class="vb-noot">Een schatting. Afvallen doe je vooral in de keuken; dit helpt flink mee.</p>`;
 }
 
 function renderNextUp() {
